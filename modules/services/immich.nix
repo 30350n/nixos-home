@@ -1,4 +1,10 @@
-{config, ...}: {
+{
+    config,
+    hostAddress,
+    ...
+}: let
+    host = "immich.home.internal";
+in {
     services.immich = {
         enable = true;
         accelerationDevices = ["/dev/dri/renderD128"];
@@ -6,11 +12,11 @@
 
     users.users.${config.services.immich.user}.extraGroups = ["render" "video"];
 
-    services.caddy.virtualHosts."immich.home.internal".extraConfig = ''
+    services.caddy.virtualHosts.${host}.extraConfig = ''
         reverse_proxy localhost:${toString config.services.immich.port}
     '';
 
-    services.unbound.settings.server.local-data = [''"immich.home.internal. IN A 192.168.178.2"''];
+    services.unbound.settings.server.local-data = [''"${host}. IN A ${hostAddress}"''];
 
     nixos-core.impermanence.persist.directories = [
         {

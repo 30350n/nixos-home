@@ -1,8 +1,11 @@
 {
     config,
+    hostAddress,
     pkgs,
     ...
-}: {
+}: let
+    host = "zigbee2mqtt.home.internal";
+in {
     services.mosquitto = {
         enable = true;
         listeners = [
@@ -29,13 +32,9 @@
         };
     };
 
-    services.caddy.virtualHosts."zigbee2mqtt.home.internal".extraConfig = ''
-        reverse_proxy localhost:8080
-    '';
+    services.caddy.virtualHosts.${host}.extraConfig = ''reverse_proxy localhost:8080'';
 
-    services.unbound.settings.server.local-data = [
-        ''"zigbee2mqtt.home.internal. IN A 192.168.178.2"''
-    ];
+    services.unbound.settings.server.local-data = [''"${host}. IN A ${hostAddress}"''];
 
     nixos-core.impermanence.persist.directories = [
         {

@@ -1,15 +1,17 @@
 {
     config,
+    hostAddress,
     pkgs,
     ...
 }: let
     cfg = config.services.inventree;
+    host = "inventree.home.internal";
 in {
     services.inventree = {
         enable = true;
         package = pkgs.unstable.inventree;
         adminPasswordFile = "/persist/passwords/inventree-admin";
-        domain = "inventree.home.internal";
+        domain = host;
     };
 
     services.caddy = let
@@ -29,7 +31,7 @@ in {
                 }
             }
         '';
-        virtualHosts.${cfg.domain}.extraConfig = ''
+        virtualHosts.${host}.extraConfig = ''
             encode gzip
 
             request_body {
@@ -60,7 +62,7 @@ in {
         '';
     };
 
-    services.unbound.settings.server.local-data = [''"${cfg.domain}. IN A 192.168.178.2"''];
+    services.unbound.settings.server.local-data = [''"${host}. IN A ${hostAddress}"''];
 
     nixos-core.impermanence.persist.directories = [
         {

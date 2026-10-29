@@ -1,17 +1,21 @@
-{config, ...}: {
+{
+    config,
+    hostAddress,
+    ...
+}: let
+    host = "apartment-bot.home.internal";
+in {
     services.apartment-bot = {
         enable = true;
         environmentFile = "/persist/passwords/apartment-bot.env";
         configFile = "/var/lib/apartment-bot/config.toml";
     };
 
-    services.caddy.virtualHosts."apartment-bot.home.internal".extraConfig = ''
+    services.caddy.virtualHosts.${host}.extraConfig = ''
         reverse_proxy localhost:${toString config.services.apartment-bot.port}
     '';
 
-    services.unbound.settings.server.local-data = [
-        ''"apartment-bot.home.internal. IN A 192.168.178.2"''
-    ];
+    services.unbound.settings.server.local-data = [''"${host}. IN A ${hostAddress}"''];
 
     nixos-core.impermanence.persist.directories = [
         {

@@ -1,8 +1,11 @@
 {
     config,
+    hostAddress,
     lib,
     ...
-}: {
+}: let
+    host = "cert.home.internal";
+in {
     services.caddy = {
         enable = true;
 
@@ -10,7 +13,7 @@
             local_certs
         '';
 
-        virtualHosts."cert.home.internal".extraConfig = ''
+        virtualHosts.${host}.extraConfig = ''
             @any {
                 not path /
             }
@@ -29,7 +32,7 @@
 
     services.nginx.enable = lib.mkForce false;
 
-    services.unbound.settings.server.local-data = [''"cert.home.internal. IN A 192.168.178.2"''];
+    services.unbound.settings.server.local-data = [''"${host}. IN A ${hostAddress}"''];
 
     nixos-core.impermanence.persist.directories = [
         {

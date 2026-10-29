@@ -4,6 +4,8 @@
     pkgs,
     ...
 }: {
+    _module.args.hostAddress = "192.168.178.2";
+
     imports =
         lib.nixos-core.autoImport ./.
         ++ lib.nixos-core.autoImport ./services;

@@ -1,4 +1,10 @@
-{config, ...}: {
+{
+    config,
+    hostAddress,
+    ...
+}: let
+    host = "home-assistant.home.internal";
+in {
     imports = [
         ./mqtt.nix
     ];
@@ -41,12 +47,12 @@
         "f ${configDir}/scenes.yaml 0644 hass hass"
     ];
 
-    services.caddy.virtualHosts."home-assistant.home.internal".extraConfig = ''
+    services.caddy.virtualHosts.${host}.extraConfig = ''
         reverse_proxy localhost:${toString config.services.home-assistant.config.http.server_port}
     '';
 
     services.unbound.settings.server.local-data = [
-        ''"home-assistant.home.internal. IN A 192.168.178.2"''
+        ''"${host}. IN A ${hostAddress}"''
     ];
 
     nixos-core.impermanence.persist.directories = [
