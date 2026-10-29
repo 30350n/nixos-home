@@ -4,7 +4,7 @@
         accelerationDevices = ["/dev/dri/renderD128"];
     };
 
-    users.users.immich.extraGroups = ["render" "video"];
+    users.users.${config.services.immich.user}.extraGroups = ["render" "video"];
 
     services.caddy.virtualHosts."immich.home.internal".extraConfig = ''
         reverse_proxy localhost:${toString config.services.immich.port}
