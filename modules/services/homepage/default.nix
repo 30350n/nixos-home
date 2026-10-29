@@ -48,7 +48,7 @@
                     api-keys =
                         if (builtins.pathExists ./api-keys.nix)
                         then (import ./api-keys.nix)
-                        else lib.genAttrs ["home-assistant"] (_: "");
+                        else lib.genAttrs ["home-assistant" "immich"] (_: "");
                 in [
                     {
                         "Fluidd" = rec {
