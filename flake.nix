@@ -28,6 +28,8 @@
             url = "gitlab:bobbe/apartment-bot";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
     };
 
     outputs = {
@@ -37,6 +39,7 @@
         disko,
         autoaspm,
         apartment-bot,
+        vpn-confinement,
         ...
     } @ flake-inputs: {
         nixosConfigurations.default = self.nixosConfigurations.nixos-home;
@@ -50,6 +53,7 @@
                 disko.nixosModules.disko
                 autoaspm.nixosModules.autoaspm
                 apartment-bot.nixosModules.apartment-bot
+                vpn-confinement.nixosModules.default
                 ./host
                 ./modules
             ];

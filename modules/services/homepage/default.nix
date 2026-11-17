@@ -3,7 +3,21 @@
     lib,
     pkgs,
     ...
-}: {
+}: let
+    api-keys =
+        if (builtins.pathExists ./api-keys.nix)
+        then (import ./api-keys.nix)
+        else
+            lib.genAttrs [
+                "home-assistant"
+                "immich"
+                "jellyfin"
+                "radarr"
+                "sonarr"
+                "prowlarr"
+                "transmission"
+            ] (_: "");
+in {
     services.homepage-dashboard = {
         enable = true;
         allowedHosts = "home.internal";
@@ -44,12 +58,7 @@
 
         services = lib.mkAfter [
             {
-                Services = let
-                    api-keys =
-                        if (builtins.pathExists ./api-keys.nix)
-                        then (import ./api-keys.nix)
-                        else lib.genAttrs ["home-assistant" "immich"] (_: "");
-                in [
+                Services = [
                     {
                         "Fluidd" = rec {
                             icon = "fluidd.svg";
@@ -99,52 +108,129 @@
                 ];
             }
             {
-                Devices = let
-                    fluiddUrl = "https://${config.services.fluidd.hostName}";
-                in [
+                Servarr = [
                     {
-                        "Voron 2.4" = rec {
-                            icon = "voron.svg";
-                            href = "${fluiddUrl}/?printer=${builtins.hashString "md5" siteMonitor}";
-                            siteMonitor = "${fluiddUrl}/voron";
+                        "Jellyfin" = rec {
+                            icon = "jellyfin.svg";
+                            href = "https://jellyfin.home.internal";
+                            siteMonitor = href;
                             widget = {
-                                type = "moonraker";
-                                url = siteMonitor;
+                                type = "jellyfin";
+                                url = href;
+                                key = api-keys.jellyfin;
+                                version = 2;
                             };
                         };
                     }
                     {
-                        "Artillery Genius" = rec {
-                            icon = "/icons/artillery-genius.svg";
-                            href = "${fluiddUrl}/?printer=${builtins.hashString "md5" siteMonitor}";
-                            siteMonitor = "${fluiddUrl}/genius";
+                        "Radarr" = rec {
+                            icon = "radarr.svg";
+                            href = "https://radarr.home.internal";
+                            siteMonitor = href;
                             widget = {
-                                type = "moonraker";
-                                url = siteMonitor;
+                                type = "radarr";
+                                url = href;
+                                key = api-keys.radarr;
                             };
+                        };
+                    }
+                    {
+                        "Sonarr" = rec {
+                            icon = "sonarr.svg";
+                            href = "https://sonarr.home.internal";
+                            siteMonitor = href;
+                            widget = {
+                                type = "sonarr";
+                                url = href;
+                                key = api-keys.sonarr;
+                            };
+                        };
+                    }
+                    {
+                        "Prowlarr" = rec {
+                            icon = "prowlarr.svg";
+                            href = "https://prowlarr.home.internal";
+                            siteMonitor = href;
+                            widget = {
+                                type = "prowlarr";
+                                url = href;
+                                key = api-keys.prowlarr;
+                            };
+                        };
+                    }
+                    {
+                        "Transmission" = rec {
+                            icon = "transmission.svg";
+                            href = "https://transmission.home.internal";
+                            siteMonitor = href;
+                            widget = {
+                                type = "transmission";
+                                url = href;
+                                username = "admin";
+                                password = api-keys.transmission;
+                            };
+                        };
+                    }
+                    {
+                        "MediathekArr" = rec {
+                            icon = "/icons/mediathekarr.svg";
+                            href = "https://mediathekarr.home.internal";
+                            siteMonitor = href;
                         };
                     }
                 ];
             }
             {
-                Administration = [
+                Misc = [
                     {
-                        Cockpit = rec {
-                            icon = "cockpit-light.svg";
-                            href = "https://cockpit.home.internal";
-                            siteMonitor = href;
-                        };
+                        Administration = [
+                            {
+                                Cockpit = rec {
+                                    icon = "cockpit-light.svg";
+                                    href = "https://cockpit.home.internal";
+                                    siteMonitor = href;
+                                };
+                            }
+                            {
+                                "FRITZ!Box" = rec {
+                                    icon = "avm-fritzbox.svg";
+                                    href = "http://fritz.box";
+                                    siteMonitor = href;
+                                    widget = {
+                                        type = "fritzbox";
+                                        url = "http://192.168.178.1";
+                                    };
+                                };
+                            }
+                        ];
                     }
                     {
-                        "FRITZ!Box" = rec {
-                            icon = "avm-fritzbox.svg";
-                            href = "http://fritz.box";
-                            siteMonitor = href;
-                            widget = {
-                                type = "fritzbox";
-                                url = "http://192.168.178.1";
-                            };
-                        };
+                        Devices = let
+                            fluiddUrl = "https://${config.services.fluidd.hostName}";
+                        in [
+                            {
+                                "Voron 2.4" = rec {
+                                    icon = "voron.svg";
+                                    href = "${fluiddUrl}/?printer=${builtins.hashString "md5" siteMonitor}";
+                                    siteMonitor = "${fluiddUrl}/voron";
+                                    widget = {
+                                        type = "moonraker";
+                                        url = siteMonitor;
+                                    };
+                                };
+                            }
+                            {
+                                "Artillery Genius" = rec {
+                                    icon = "/icons/artillery-genius.svg";
+                                    href = "${fluiddUrl}/?printer=${builtins.hashString "md5" siteMonitor}";
+                                    siteMonitor = "${fluiddUrl}/genius";
+                                    widget = {
+                                        type = "moonraker";
+                                        url = siteMonitor;
+                                    };
+                                };
+                            }
+                        ];
                     }
                 ];
             }
@@ -158,16 +244,16 @@
 
             layout = [
                 {Services.style = "column";}
-                {Devices.style = "column";}
-                {Administration.style = "column";}
+                {Servarr.style = "column";}
+                {
+                    Misc = {
+                        style = "column";
+                        header = false;
+                    };
+                }
             ];
         };
 
-        #package = pkgs.runCommandLocal "homepage" {} ''
-        #    cp -r ${pkgs.homepage-dashboard} $out
-        #    chmod +w $out/share/homepage/public
-        #    cp -r ${./icons} $out/share/homepage/public/icons
-        #'';
         package = pkgs.homepage-dashboard.overrideAttrs (finalAttrs: prevAttrs: {
             postInstall =
                 (prevAttrs.postInstall or "")
