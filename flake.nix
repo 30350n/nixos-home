@@ -30,6 +30,11 @@
         };
 
         vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
+
+        nix-minecraft = {
+            url = "github:Infinidoge/nix-minecraft";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = {
@@ -40,6 +45,7 @@
         autoaspm,
         apartment-bot,
         vpn-confinement,
+        nix-minecraft,
         ...
     } @ flake-inputs: {
         nixosConfigurations.default = self.nixosConfigurations.nixos-home;
@@ -54,6 +60,7 @@
                 autoaspm.nixosModules.autoaspm
                 apartment-bot.nixosModules.apartment-bot
                 vpn-confinement.nixosModules.default
+                nix-minecraft.nixosModules.minecraft-servers
                 ./host
                 ./modules
             ];

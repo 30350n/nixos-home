@@ -99,6 +99,35 @@ in {
                         };
                     }
                     {
+                        "Minecraft" = rec {
+                            icon = "/icons/minecraft.svg";
+                            siteMonitor = widget.url;
+                            widget = {
+                                type = "customapi";
+                                url = "http://localhost:25585";
+                                refreshInterval = 5000;
+                                mappings = [
+                                    {
+                                        field = "server_name";
+                                        label = "Server";
+                                    }
+                                    {
+                                        field = "player_count";
+                                        label = "Players";
+                                    }
+                                    {
+                                        field = "tps";
+                                        label = "TPS";
+                                    }
+                                    {
+                                        field = "last_activity";
+                                        label = "Last activity";
+                                    }
+                                ];
+                            };
+                        };
+                    }
+                    {
                         "Zigbee2MQTT" = rec {
                             icon = "zigbee2mqtt.svg";
                             href = "https://zigbee2mqtt.home.internal";
