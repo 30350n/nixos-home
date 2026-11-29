@@ -28,6 +28,4 @@ in {
             user = "postgres";
         }
     ];
-
-    nixpkgs.config.permittedInsecurePackages = ["immich-2.7.5"]; # remove when updating from 26.05
 }

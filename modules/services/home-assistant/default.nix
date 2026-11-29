@@ -4,6 +4,7 @@
     ...
 }: let
     host = "home-assistant.home.internal";
+    port = 8123;
 in {
     imports = [
         ./mqtt.nix
@@ -37,7 +38,7 @@ in {
         };
     };
 
-    networking.firewall.allowedTCPPorts = [config.services.home-assistant.config.http.server_port];
+    networking.firewall.allowedTCPPorts = [port];
 
     systemd.tmpfiles.rules = let
         configDir = config.services.home-assistant.configDir;
@@ -47,9 +48,7 @@ in {
         "f ${configDir}/scenes.yaml 0644 hass hass"
     ];
 
-    services.caddy.virtualHosts.${host}.extraConfig = ''
-        reverse_proxy localhost:${toString config.services.home-assistant.config.http.server_port}
-    '';
+    services.caddy.virtualHosts.${host}.extraConfig = ''reverse_proxy localhost:${toString port}'';
 
     services.unbound.settings.server.local-data = [
         ''"${host}. IN A ${hostAddress}"''
