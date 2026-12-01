@@ -29,6 +29,8 @@ in {
                 port = "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0";
             };
             frontend.enabled = true;
+            availability.enabled = true;
+            advanced.last_seen = "ISO_8601";
         };
     };
 
