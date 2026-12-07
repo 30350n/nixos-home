@@ -1,6 +1,7 @@
 {
     config,
     hostAddress,
+    pkgs,
     ...
 }: let
     host = "home-assistant.home.internal";
@@ -18,6 +19,10 @@ in {
             "airgradient"
             "mqtt"
             "sleep_as_android"
+        ];
+        customComponents = with pkgs.home-assistant-custom-components; [
+            plant
+            openplantbook
         ];
 
         config = {
