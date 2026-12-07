@@ -9,7 +9,10 @@
 in {
     services.inventree = {
         enable = true;
-        package = pkgs.unstable.inventree;
+        package = pkgs.unstable.inventree.overrideAttrs (prevAttrs: {
+            patches = (prevAttrs.patches or []) ++ [./inventree-label-html.patch];
+            doInstallCheck = false;
+        });
         adminPasswordFile = "/persist/passwords/inventree-admin";
         domain = host;
 

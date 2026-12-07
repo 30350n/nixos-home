@@ -1,0 +1,20 @@
+--- a/src/backend/InvenTree/plugin/builtin/labels/inventree_label.py
++++ b/src/backend/InvenTree/plugin/builtin/labels/inventree_label.py
+@@ -50,7 +50,7 @@ class InvenTreeLabelPlugin(LabelPrintingMixin, SettingsMixin, InvenTreePlugin):
+         label = kwargs['label_instance']
+         instance = kwargs['item_instance']
+
+-        if str2bool(self.get_setting('DEBUG')):
++        if True: # str2bool(self.get_setting('DEBUG')):
+             # In debug mode, return raw HTML output
+             output = self.render_to_html(label, instance, None, **kwargs)
+         else:
+@@ -64,7 +64,7 @@ class InvenTreeLabelPlugin(LabelPrintingMixin, SettingsMixin, InvenTreePlugin):
+         if len(self.outputs) == 0:
+             return None
+
+-        if str2bool(self.get_setting('DEBUG')):
++        if True: # str2bool(self.get_setting('DEBUG')):
+             # Simple HTML output
+             data = '\n'.join(self.outputs)
+             filename = 'labels.html'
