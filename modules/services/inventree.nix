@@ -12,6 +12,20 @@ in {
         package = pkgs.unstable.inventree;
         adminPasswordFile = "/persist/passwords/inventree-admin";
         domain = host;
+
+        settings = {
+            INVENTREE_EMAIL_HOST = "mail.protorack.de";
+            INVENTREE_EMAIL_PORT = "465";
+            INVENTREE_EMAIL_USERNAME = "inventree@protorack.de";
+            INVENTREE_EMAIL_SSL = "True";
+        };
+    };
+
+    systemd.services = let
+        emailPasswordFile = "/persist/passwords/inventree-email.env";
+    in {
+        inventree-server.serviceConfig.EnvironmentFile = emailPasswordFile;
+        inventree-qcluster.serviceConfig.EnvironmentFile = emailPasswordFile;
     };
 
     services.caddy = let
