@@ -141,7 +141,7 @@ async def setup_prowlarr_app(
     await api_call(client, method, url, apikey, data)
 
 
-async def setup_prowlarr_indexer(
+async def setup_indexer(
     client: httpx.AsyncClient, api: str, apikey: str, schema: str, url: str, name: str | None = None
 ):
     name = name or schema
@@ -151,14 +151,15 @@ async def setup_prowlarr_indexer(
         request_url = f"{api}/indexer/{data['id']}"
     else:
         schemata: list[dict] = await api_call(client, "GET", f"{api}/indexer/schema", apikey)
-        data = next(s for s in schemata if s["name"] == schema)
-        data["appProfileId"] = (await api_call(client, "GET", f"{api}/appprofile", apikey))[0]["id"]
+        data = next(s for s in schemata if s["implementationName"] == schema)
         method = "POST"
         request_url = f"{api}/indexer"
 
     _get_field(data, "baseUrl")["value"] = url
     data["name"] = name
-    data["enable"] = True
+    data["enableRss"] = True
+    data["enableAutomaticSearch"] = True
+    data["enableInteractiveSearch"] = True
 
     await api_call(client, method, request_url, apikey, data)
 
@@ -211,11 +212,11 @@ async def main():
             "MediathekArr",
         )
 
-        await setup_prowlarr_indexer(
+        await setup_indexer(
             client,
-            PROWLARR_API,
-            prowlarr_apikey,
-            "Generic Newznab",
+            SONARR_API,
+            sonarr_apikey,
+            "Newznab",
             f"http://{HOST_ADDRESS}:{MEDIATHEKARR_PORT}",
             "MediathekArr",
         )
