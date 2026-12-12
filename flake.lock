@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793276928,
-        "narHash": "sha256-rwWUUN1jZF4QWi+QOPbKPy1qiReQCnThfxTAz9YpHFQ=",
+        "lastModified": 1797216536,
+        "narHash": "sha256-oan/cW9iIBLBApxs0+/QcI9JeZVP9YOSBS+hkhC9KwE=",
         "owner": "bobbe",
         "repo": "apartment-bot",
-        "rev": "7dad2b6dcdd0c421676b7b3266fe885effdf33ff",
+        "rev": "a71d6d142f81963c96a3f4e872eb5f8f9b4914fb",
         "type": "gitlab"
       },
       "original": {
@@ -183,11 +183,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795912419,
-        "narHash": "sha256-V96L9zTUOLVQmRpXYH0GH09iJSHfjQHAj6bfRur67Wo=",
+        "lastModified": 1797188702,
+        "narHash": "sha256-dP/flVPcjIbqzjlj3sIkA7n9p5vFGn/lud/wOcxenuk=",
         "owner": "30350n",
         "repo": "nixos-core",
-        "rev": "85e831d2d837a7edae7b70b00ca95c37394bbb85",
+        "rev": "add7a6a21f4bffb08c58fe96bc03dfd81ccf8b87",
         "type": "github"
       },
       "original": {
